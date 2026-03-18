@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keystone Energy Group — Texas-Sized Savings Start on Your Roof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off: #F5F5F7;
+  --off2: #EBEBED;
+  --text: #1D1D1F;
+  --mid: #515154;
+  --muted: #86868B;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.13);
+  --orange: #FF5E00;
+  --orange2: #FF7A28;
+  --orange-lt: rgba(255,94,0,0.08);
+  --orange-lt2: rgba(255,94,0,0.14);
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.06),0 1px 3px rgba(0,0,0,0.04);
+  --shadow: 0 4px 32px rgba(0,0,0,0.08),0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 60px rgba(0,0,0,0.10),0 2px 8px rgba(0,0,0,0.05);
+  --serif: 'Bricolage Grotesque',system-ui,sans-serif;
+  --sans: 'Plus Jakarta Sans',system-ui,sans-serif;
+  --nav-h: 68px;
+  --r: 18px;
+  --r-lg: 28px;
+  --r-pill: 100px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--white);color:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:200;display:flex;align-items:center;padding:0 32px;gap:32px;background:rgba(255,255,255,0.82);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border-bottom:1px solid var(--border)}
+/* nav-logo now uses SVG logo component */
+.nav-links{display:flex;gap:2px;flex:1;justify-content:center}
+.nav-links a{font-size:14px;font-weight:500;color:var(--mid);text-decoration:none;padding:7px 16px;border-radius:var(--r-pill);transition:color .18s,background .18s;cursor:pointer;letter-spacing:-0.1px}
+.nav-links a:hover{color:var(--text);background:var(--off)}
+.nav-links a.active{color:var(--orange);background:var(--orange-lt)}
+.nav-cta{background:var(--orange);color:#fff;font-family:var(--sans);font-size:14px;font-weight:600;padding:9px 22px;border-radius:var(--r-pill);cursor:pointer;transition:background .18s,transform .15s,box-shadow .18s;flex-shrink:0;letter-spacing:-0.1px}
+.nav-cta:hover{background:var(--orange2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(255,94,0,0.32)}
+
+/* PAGE SYSTEM */
+.page{display:none;padding-top:var(--nav-h);min-height:100vh}
+.page.active{display:block}
+
+/* BUTTONS */
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font-family:var(--sans);font-size:16px;font-weight:600;padding:15px 32px;border-radius:var(--r-pill);text-decoration:none;cursor:pointer;border:none;transition:background .18s,transform .15s,box-shadow .2s;letter-spacing:-0.2px}
+.btn-primary:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,94,0,0.35)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:var(--off);color:var(--text);font-family:var(--sans);font-size:16px;font-weight:600;padding:15px 32px;border-radius:var(--r-pill);text-decoration:none;cursor:pointer;border:none;transition:background .18s,transform .15s;letter-spacing:-0.2px}
+.btn-secondary:hover{background:var(--off2);transform:translateY(-2px)}
+
+/* HERO */
+.hero{
+  position:relative;
+  min-height:calc(100vh - var(--nav-h));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  background:#0D0D0E;
+}
+.hero-img{
+  position:absolute;
+  inset:0;
+  background-color:#0E1520;
+  background-image:
+    url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1920&q=85'),
+    url('https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?auto=format&fit=crop&w=1920&q=80'),
+    linear-gradient(135deg, #0D1520 0%, #122040 25%, #1a2e55 50%, #0f1a30 75%, #1a0e08 100%);
+  background-size:cover;
+  background-position:center 60%;
+  background-repeat:no-repeat;
+  transform:scale(1.04);
+  animation:heroZoom 12s ease-out forwards;
+}
+@keyframes heroZoom{from{transform:scale(1.04)}to{transform:scale(1.0)}}
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(10,10,12,0.35) 0%,
+    rgba(10,10,12,0.55) 50%,
+    rgba(10,10,12,0.78) 100%
+  );
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  padding:100px 40px 80px;
+  width:100%;
+  max-width:1000px;
+  margin:0 auto;
+}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,94,0,0.18);border:1.5px solid rgba(255,94,0,0.45);color:#FFB07C;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:6px 18px;border-radius:var(--r-pill);margin-bottom:36px;animation:fadeUp .55s ease both;backdrop-filter:blur(8px)}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:#FF7A28;animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+.hero-content h1{font-family:var(--serif);font-size:clamp(52px,7.5vw,100px);font-weight:800;line-height:1.0;letter-spacing:-3.5px;color:#fff;max-width:900px;margin:0 auto 28px;animation:fadeUp .55s ease .08s both;text-shadow:0 2px 40px rgba(0,0,0,0.3)}
+.hero-content h1 .acc{color:var(--orange)}
+.hero-sub{font-size:clamp(17px,2vw,21px);color:rgba(255,255,255,0.75);max-width:560px;margin:0 auto 48px;font-weight:300;line-height:1.6;letter-spacing:-0.2px;animation:fadeUp .55s ease .16s both}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .55s ease .24s both}
+/* Stat chips row at base of hero */
+.hero-chips{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  z-index:3;
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  padding:0 40px 36px;
+  flex-wrap:wrap;
+  animation:fadeUp .7s ease .5s both;
+}
+.hero-chip{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(255,255,255,0.10);
+  border:1px solid rgba(255,255,255,0.18);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-radius:var(--r-pill);
+  padding:10px 20px;
+  white-space:nowrap;
+}
+.chip-val{font-family:var(--serif);font-size:20px;font-weight:800;color:#fff;letter-spacing:-0.8px;line-height:1}
+.chip-lab{font-size:12px;color:rgba(255,255,255,0.65);font-weight:500}
+.chip-div{width:1px;height:28px;background:rgba(255,255,255,0.2)}
+@keyframes floatIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* STATS BAND */
+.stats-band{background:var(--off);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats-row{max-width:1140px;margin:0 auto;padding:56px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.stat-cell{background:var(--off);padding:32px 40px;text-align:center}
+.stat-cell:first-child{border-radius:var(--r) 0 0 var(--r)}
+.stat-cell:last-child{border-radius:0 var(--r) var(--r) 0}
+.stat-num{font-family:var(--serif);font-size:52px;font-weight:800;letter-spacing:-3px;line-height:1;color:var(--text);margin-bottom:6px}
+.stat-num span{color:var(--orange)}
+.stat-lab{font-size:13px;font-weight:500;color:var(--muted)}
+
+/* SECTION */
+.sw{max-width:1140px;margin:0 auto;padding:100px 40px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--orange);margin-bottom:18px}
+.dh{font-family:var(--serif);font-size:clamp(36px,4.5vw,62px);font-weight:800;line-height:1.06;letter-spacing:-2.5px;color:var(--text);margin-bottom:20px}
+.dh .acc{color:var(--orange)}
+.ds{font-size:18px;color:var(--mid);font-weight:300;line-height:1.65;max-width:520px;letter-spacing:-0.1px}
+
+/* STEPS */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px}
+.step-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:36px 28px;box-shadow:var(--shadow-sm);transition:transform .3s,box-shadow .3s}
+.step-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.step-badge{width:44px;height:44px;border-radius:12px;background:var(--orange);color:#fff;font-family:var(--serif);font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:24px;letter-spacing:-0.5px}
+.step-card h3{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-0.5px;margin-bottom:10px;color:var(--text)}
+.step-card p{font-size:14px;color:var(--mid);line-height:1.7}
+
+/* COST */
+.cost-section{background:var(--off);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.cost-layout{max-width:1140px;margin:0 auto;padding:100px 40px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.big-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:52px 44px;position:relative;overflow:hidden}
+.big-card::after{content:'';position:absolute;bottom:-80px;right:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,94,0,0.07),transparent 70%)}
+.big-lbl{font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.big-num{font-family:var(--serif);font-size:80px;font-weight:800;letter-spacing:-5px;line-height:1;color:var(--text);margin-bottom:6px}
+.big-sub{font-size:15px;color:var(--mid);margin-bottom:36px;font-weight:300}
+.cr{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.cl{font-size:13px;color:var(--mid);width:68px;text-align:right;flex-shrink:0}
+.ct{flex:1;height:12px;background:var(--off);border-radius:6px;overflow:hidden}
+.cf{height:100%;border-radius:6px;animation:barGrow 1s ease .5s both;transform-origin:left}
+.cf-r{background:#FF3B30}.cf-o{background:var(--orange)}
+@keyframes barGrow{from{width:0!important}}
+.cv{font-size:13px;font-weight:600;width:68px;color:var(--text)}
+.cleg{display:flex;gap:20px;margin-top:20px;font-size:12px;color:var(--muted)}
+.ld{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+
+.benefits{display:flex;flex-direction:column;gap:28px}
+.br{display:flex;align-items:flex-start;gap:18px}
+.bi{width:48px;height:48px;border-radius:14px;background:var(--orange-lt);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid rgba(255,94,0,0.12)}
+.br h4{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:-0.3px;color:var(--text);margin-bottom:4px}
+.br p{font-size:14px;color:var(--mid);line-height:1.65}
+
+/* TESTIMONIALS */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
+.tc{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:18px;transition:transform .3s,box-shadow .3s}
+.tc:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.ts{color:var(--orange);font-size:15px;letter-spacing:2px}
+.tq{font-family:var(--serif);font-size:17px;font-weight:500;line-height:1.55;color:var(--text);flex:1;letter-spacing:-0.2px}
+.ta{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border)}
+.tav{width:40px;height:40px;border-radius:50%;background:var(--orange-lt);border:1.5px solid rgba(255,94,0,0.2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--orange);flex-shrink:0;letter-spacing:-0.3px}
+.tn{font-size:14px;font-weight:600;color:var(--text);letter-spacing:-0.1px}
+.tl{font-size:12px;color:var(--muted);margin-top:1px}
+
+/* CTA STRIPE */
+.cta-stripe{background:var(--text);padding:100px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-stripe::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,94,0,0.2),transparent 65%);pointer-events:none}
+.cta-stripe h2{font-family:var(--serif);font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-2.5px;color:#fff;margin-bottom:18px;line-height:1.05;position:relative}
+.cta-stripe h2 .acc{color:var(--orange)}
+.cta-stripe p{font-size:18px;color:rgba(255,255,255,0.5);margin-bottom:44px;font-weight:300;letter-spacing:-0.1px;position:relative}
+
+/* PAGE HEADER */
+.ph{padding:80px 40px 0;max-width:1140px;margin:0 auto}
+.ph h1{font-family:var(--serif);font-size:clamp(40px,5.5vw,72px);font-weight:800;letter-spacing:-3px;line-height:1.04;color:var(--text);max-width:700px}
+.ph h1 .acc{color:var(--orange)}
+.ph p{font-size:18px;color:var(--mid);font-weight:300;max-width:480px;margin-top:18px;line-height:1.65;letter-spacing:-0.1px}
+
+/* SERVICES */
+.svc-grid{max-width:1140px;margin:0 auto;padding:60px 40px 100px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.sc{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:44px;box-shadow:var(--shadow-sm);transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:var(--r-lg) var(--r-lg) 0 0;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.sc:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:rgba(255,94,0,0.15)}
+.sc:hover::after{transform:scaleX(1)}
+.si{width:56px;height:56px;border-radius:16px;background:var(--orange-lt);border:1px solid rgba(255,94,0,0.15);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:28px}
+.sc h3{font-family:var(--serif);font-size:22px;font-weight:800;letter-spacing:-0.6px;margin-bottom:12px;color:var(--text)}
+.sc>p{font-size:14px;color:var(--mid);line-height:1.72;margin-bottom:24px}
+.sb{list-style:none;display:flex;flex-direction:column;gap:9px}
+.sb li{font-size:13px;color:var(--mid);padding-left:18px;position:relative;line-height:1.5}
+.sb li::before{content:'';position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.sc-full{grid-column:1/-1;max-width:560px}
+
+/* ABOUT */
+.ag{max-width:1140px;margin:0 auto;padding:80px 40px 100px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.ab p{font-size:16px;color:var(--mid);line-height:1.8;margin-bottom:18px;font-weight:300}
+.ms{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.ms-item{background:var(--off);border-radius:var(--r);padding:22px 20px}
+.ms-n{font-family:var(--serif);font-size:36px;font-weight:800;letter-spacing:-2px;color:var(--text);margin-bottom:4px}
+.ms-n span{color:var(--orange)}
+.ms-l{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0.02em}
+.vs{display:flex;flex-direction:column;gap:16px}
+.vc{background:var(--off);border-radius:var(--r);padding:26px 28px;transition:background .2s,transform .2s;cursor:default}
+.vc:hover{background:var(--off2);transform:translateX(5px)}
+.vc h4{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:-0.3px;margin-bottom:6px;color:var(--text)}
+.vc p{font-size:13px;color:var(--mid);line-height:1.65}
+
+/* LOCATIONS */
+.lg{max-width:1140px;margin:0 auto;padding:60px 40px 100px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.lc{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px 26px;box-shadow:var(--shadow-sm);transition:transform .3s,box-shadow .3s}
+.lc:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.lf{font-size:36px;margin-bottom:14px;display:block}
+.ls{font-family:var(--serif);font-size:21px;font-weight:800;letter-spacing:-0.5px;color:var(--orange);margin-bottom:16px}
+.lci{list-style:none;display:flex;flex-direction:column;gap:9px}
+.lci li{font-size:14px;color:var(--mid);padding-left:14px;position:relative}
+.lci li::before{content:'→';position:absolute;left:0;color:var(--orange);font-size:11px;font-weight:700;top:2px}
+
+/* CONTACT */
+.cl-layout{max-width:1140px;margin:0 auto;padding:80px 40px 100px;display:grid;grid-template-columns:1fr 1.5fr;gap:80px}
+.cds{display:flex;flex-direction:column;gap:18px;margin-top:36px}
+.cir{display:flex;align-items:flex-start;gap:16px}
+.cii{width:44px;height:44px;border-radius:12px;background:var(--orange-lt);border:1px solid rgba(255,94,0,0.15);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.cir h5{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.cir p{font-size:14px;color:var(--mid);line-height:1.5}
+.cfw{background:var(--off);border:1px solid var(--border);border-radius:var(--r-lg);padding:48px}
+.cfw h3{font-family:var(--serif);font-size:26px;font-weight:800;letter-spacing:-0.8px;margin-bottom:32px;color:var(--text)}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.fg{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.fg label{font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--mid)}
+.fg input,.fg select,.fg textarea{background:var(--white);border:1.5px solid var(--border2);border-radius:12px;padding:12px 16px;font-family:var(--sans);font-size:15px;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,94,0,0.09)}
+.fg input::placeholder,.fg textarea::placeholder{color:#AEAEB2}
+.fg select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2386868B' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.fg textarea{resize:vertical;min-height:110px}
+.fsb{width:100%;background:var(--orange);color:#fff;font-family:var(--sans);font-size:16px;font-weight:700;padding:15px;border-radius:var(--r-pill);border:none;cursor:pointer;transition:background .18s,transform .15s,box-shadow .2s;letter-spacing:-0.2px;margin-top:6px}
+.fsb:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,94,0,0.32)}
+.fn{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
+
+/* FOOTER */
+footer{background:var(--off);border-top:1px solid var(--border);padding:64px 40px 32px}
+.fi{max-width:1140px;margin:0 auto}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid var(--border);margin-bottom:28px}
+/* fbn now uses SVG logo component */
+.fb p{font-size:14px;color:var(--muted);line-height:1.7;margin-top:10px;max-width:280px}
+.fc h5{font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.fc a{display:block;font-size:14px;color:var(--mid);text-decoration:none;cursor:pointer;margin-bottom:11px;transition:color .18s}
+.fc a:hover{color:var(--text)}
+.fbot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.fbl{display:flex;gap:24px}
+.fbl a{color:var(--muted);text-decoration:none;font-size:13px}
+.fbl a:hover{color:var(--mid)}
+
+.btn-ghost-light{display:inline-flex;align-items:center;font-size:17px;font-weight:600;padding:17px 40px;border-radius:var(--r-pill);cursor:pointer;color:#fff;border:1.5px solid rgba(255,255,255,0.2);transition:background .2s}
+.btn-ghost-light:hover{background:rgba(255,255,255,0.1)}
+
+
+/* LOGO */
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0;text-decoration:none}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1.1}
+.nl-top{font-family:var(--serif);font-size:17px;font-weight:800;color:var(--text);letter-spacing:-0.5px}
+.nl-bot{font-family:var(--sans);font-size:10px;font-weight:600;color:var(--muted);letter-spacing:0.04em;text-transform:uppercase}
+.fbn-wrap{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fbn-text{display:flex;flex-direction:column;line-height:1.1}
+.fbn-top{font-family:var(--serif);font-size:17px;font-weight:800;color:var(--text);letter-spacing:-0.5px}
+.fbn-bot{font-family:var(--sans);font-size:10px;font-weight:600;color:var(--muted);letter-spacing:0.04em;text-transform:uppercase}
+/* FADE UP */
+.fu{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.fu.vis{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hero{padding:60px 20px 60px}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .stat-cell:first-child{border-radius:var(--r) 0 0 0}
+  .stat-cell:nth-child(2){border-radius:0 var(--r) 0 0}
+  .stat-cell:nth-child(3){border-radius:0 0 0 var(--r)}
+  .stat-cell:last-child{border-radius:0 0 var(--r) 0}
+  .sw{padding:72px 20px}
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
+  .cost-layout{grid-template-columns:1fr;gap:40px;padding:72px 20px}
+  .tg{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr;padding:48px 20px 80px}
+  .ag{grid-template-columns:1fr;padding:48px 20px 80px;gap:40px}
+  .lg{grid-template-columns:repeat(2,1fr);padding:48px 20px 80px}
+  .cl-layout{grid-template-columns:1fr;padding:48px 20px 80px}
+  .ft{grid-template-columns:1fr 1fr}
+  .ph{padding:60px 20px 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" data-page="home"><svg viewBox="0 0 48 36" width="48" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 45.0,34.0 A 21,21 0 0 0 42.0,23.2 L 35.6,27.0 A 13.5,13.5 0 0 1 37.5,34.0 Z" fill="#1D1D1F"/><path d="M 41.2,22.0 A 21,21 0 0 0 33.2,15.1 L 29.9,21.9 A 13.5,13.5 0 0 1 35.1,26.3 Z" fill="#1D1D1F"/><path d="M 31.9,14.5 A 21,21 0 0 0 16.1,14.5 L 18.9,21.5 A 13.5,13.5 0 0 1 29.1,21.5 Z" fill="#1D1D1F"/><path d="M 14.8,15.1 A 21,21 0 0 0 6.8,22.0 L 12.9,26.3 A 13.5,13.5 0 0 1 18.1,21.9 Z" fill="#1D1D1F"/><path d="M 6.0,23.2 A 21,21 0 0 0 3.0,34.0 L 10.5,34.0 A 13.5,13.5 0 0 1 12.4,27.0 Z" fill="#1D1D1F"/><path d="M 20,13 L 28,13 L 26.5,19.5 L 21.5,19.5 Z" fill="#FF5E00"/><path d="M 26.5,19.5 L 28.5,25 L 25.5,25 L 27.5,31.5 L 20,26 L 23.5,26 L 21,19.5 Z" fill="#FF5E00"/><path d="M 11.5,30.5 C 10,28 12,25.5 11,23.5 C 13,25.5 14.5,27.5 13,30.5 Z" fill="#FF5E00"/><path d="M 36.5,30.5 C 38,28 36,25.5 37,23.5 C 35,25.5 33.5,27.5 35,30.5 Z" fill="#FF5E00"/></svg><span class="nav-logo-text"><span class="nl-top">Keystone</span><span class="nl-bot">Energy Group</span></span></div>
+  <div class="nav-links">
+    <a data-page="home" id="nav-home" class="active">Home</a>
+    <a data-page="about" id="nav-about">About</a>
+    <a data-page="services" id="nav-services">Services</a>
+    <a data-page="locations" id="nav-locations">Locations</a>
+    <a data-page="contact" id="nav-contact">Contact</a>
+  </div>
+  <div class="nav-cta" data-page="contact">Get Free Quote</div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><div class="hero-dot"></div>Serving Houston · San Antonio · Austin · Dallas · Galveston</div>
+      <h1>Texas-Sized Savings<br>Start on <span class="acc">Your Roof.</span></h1>
+      <p class="hero-sub">Texas homeowners cut their electricity bill up to 40% starting day one. Zero upfront costs, zero hassle — just clean energy built for the Lone Star State.</p>
+      <div class="hero-actions">
+        <div class="btn-primary" data-page="contact" style="font-size:17px;padding:16px 36px">Get Your Free Quote →</div>
+        <div data-page="services" style="display:inline-flex;align-items:center;font-size:17px;font-weight:600;padding:16px 36px;border-radius:var(--r-pill);cursor:pointer;color:#fff;border:1.5px solid rgba(255,255,255,0.3);backdrop-filter:blur(8px);transition:background .2s,transform .15s" class="btn-ghost-light">Explore Services</div>
+      </div>
+    </div>
+    <!-- Frosted stat chips floating at bottom of hero -->
+    <div class="hero-chips">
+      <div class="hero-chip">
+        <div><div class="chip-val">$0</div><div class="chip-lab">Upfront cost</div></div>
+        <div class="chip-div"></div>
+        <div><div class="chip-val">40%</div><div class="chip-lab">Monthly savings</div></div>
+        <div class="chip-div"></div>
+        <div><div class="chip-val">+15%</div><div class="chip-lab">Home value</div></div>
+        <div class="chip-div"></div>
+        <div><div class="chip-val">$109K</div><div class="chip-lab">25-yr avg savings</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-band">
+    <div class="stats-row">
+      <div class="stat-cell fu"><div class="stat-num"><span>$</span>0</div><div class="stat-lab">Upfront costs</div></div>
+      <div class="stat-cell fu"><div class="stat-num">40<span>%</span></div><div class="stat-lab">Average monthly savings</div></div>
+      <div class="stat-cell fu"><div class="stat-num">15<span>%</span></div><div class="stat-lab">Increase in home value</div></div>
+      <div class="stat-cell fu"><div class="stat-num"><span>$</span>109K</div><div class="stat-lab">Average 25-year savings</div></div>
+    </div>
+  </div>
+
+  <div class="sw">
+    <div class="fu"><span class="eyebrow">The Process</span></div>
+    <h2 class="dh fu">Four steps to <span class="acc">energy freedom.</span></h2>
+    <p class="ds fu">We handle every detail from your first call to your first savings — start to finish, zero stress.</p>
+    <div class="steps-grid">
+      <div class="step-card fu"><div class="step-badge">01</div><h3>Free Consultation</h3><p>A no-pressure conversation with a solar expert tailored to your home, usage, and savings goals.</p></div>
+      <div class="step-card fu"><div class="step-badge">02</div><h3>Custom System Design</h3><p>Our engineers build a solution around your roof, energy needs, and budget — nothing off the shelf.</p></div>
+      <div class="step-card fu"><div class="step-badge">03</div><h3>Installation to Activation</h3><p>Permits, installation, inspections, and utility approval — completely hands-off for you from start to finish.</p></div>
+      <div class="step-card fu"><div class="step-badge">04</div><h3>Save from Day One</h3><p>The moment your system switches on, savings begin. Watch your utility bill shrink month after month.</p></div>
+    </div>
+  </div>
+
+  <div class="cost-section">
+    <div class="cost-layout">
+      <div class="fu">
+        <span class="eyebrow">The Real Cost of Waiting</span>
+        <h2 class="dh" style="max-width:420px">25 years on the grid is <span class="acc">expensive.</span></h2>
+        <p class="ds" style="margin-bottom:40px">Without solar, the average Texas homeowner pays over $109,000 in electricity — no return, no equity, no end in sight.</p>
+        <div class="big-card">
+          <div class="big-lbl">Projected grid cost · 25 years</div>
+          <div class="big-num">$109K</div>
+          <div class="big-sub">With zero to show for it</div>
+          <div class="cr"><span class="cl">Grid only</span><div class="ct"><div class="cf cf-r" style="width:100%"></div></div><span class="cv">$109,000</span></div>
+          <div class="cr"><span class="cl">With solar</span><div class="ct"><div class="cf cf-o" style="width:38%"></div></div><span class="cv">~$41,000</span></div>
+          <div class="cleg"><span><span class="ld" style="background:#FF3B30"></span>Grid electricity</span><span><span class="ld" style="background:var(--orange)"></span>Solar investment</span></div>
+        </div>
+      </div>
+      <div class="benefits fu">
+        <div class="br"><div class="bi">💰</div><div><h4>Immediate Savings</h4><p>Customers see measurable reductions on their very first bill after activation. With $0 down, you're in the black from day one.</p></div></div>
+        <div class="br"><div class="bi">📈</div><div><h4>Home Value Boost</h4><p>Solar-equipped homes in Texas sell for an average of 15% more than comparable non-solar properties. It's an investment, not an expense.</p></div></div>
+        <div class="br"><div class="bi"><div><h4>30% Federal Tax Credit</h4><p>The Inflation Reduction Act gives eligible homeowners a 30% credit on installation cost — money back in your pocket, not the grid's.</p></div></div>
+        <div class="br"><div class="bi">⚡</div><div><h4>Net Metering Credits</h4><p>When your panels produce more than you use, your utility credits you for the surplus. Your meter can literally run backwards.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sw">
+    <span class="eyebrow fu">Customer Stories</span>
+    <h2 class="dh fu">Real families. <span class="acc">Real savings.</span></h2>
+    <div class="tg">
+      <div class="tc fu"><div class="ts">★★★★★</div><p class="tq">"They broke down every number clearly and honestly. I knew exactly what I was getting and why. Highly recommend to anyone on the fence."</p><div class="ta"><div class="tav">MK</div><div><div class="tn">Mobin K.</div><div class="tl">Houston, TX</div></div></div></div>
+      <div class="tc fu"><div class="ts">★★★★★</div><p class="tq">"I'd sat with multiple solar companies. Keystone Energy Group was the only one that just made it make sense. Trustworthy, professional, and no games."</p><div class="ta"><div class="tav">RR</div><div><div class="tn">Robert R.</div><div class="tl">San Antonio, TX</div></div></div></div>
+      <div class="tc fu"><div class="ts">★★★★★</div><p class="tq">"There every step of the way — application through installation. Always available, always answered every question. They delivered exactly what they promised."</p><div class="ta"><div class="tav">AA</div><div><div class="tn">Augusto A.</div><div class="tl">Austin, TX</div></div></div></div>
+    </div>
+  </div>
+
+  <div class="cta-stripe">
+    <h2 class="fu">Stop overpaying<br>for electricity.<br><span class="acc">Switch today.</span></h2>
+    <p class="fu">Zero pressure. Zero obligation. Just honest answers and real savings.</p>
+    <div class="fu" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative">
+      <div class="btn-primary" data-page="contact" style="font-size:17px;padding:17px 40px">Request a Free Quote →</div>
+      <div data-page="services" class="btn-ghost-light">View Services</div>
+    </div>
+  </div>
+
+  <footer><div class="fi"><div class="ft"><div class="fb"><div class="fbn-wrap"><svg viewBox="0 0 48 36" width="40" height="30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 45.0,34.0 A 21,21 0 0 0 42.0,23.2 L 35.6,27.0 A 13.5,13.5 0 0 1 37.5,34.0 Z" fill="#1D1D1F"/><path d="M 41.2,22.0 A 21,21 0 0 0 33.2,15.1 L 29.9,21.9 A 13.5,13.5 0 0 1 35.1,26.3 Z" fill="#1D1D1F"/><path d="M 31.9,14.5 A 21,21 0 0 0 16.1,14.5 L 18.9,21.5 A 13.5,13.5 0 0 1 29.1,21.5 Z" fill="#1D1D1F"/><path d="M 14.8,15.1 A 21,21 0 0 0 6.8,22.0 L 12.9,26.3 A 13.5,13.5 0 0 1 18.1,21.9 Z" fill="#1D1D1F"/><path d="M 6.0,23.2 A 21,21 0 0 0 3.0,34.0 L 10.5,34.0 A 13.5,13.5 0 0 1 12.4,27.0 Z" fill="#1D1D1F"/><path d="M 20,13 L 28,13 L 26.5,19.5 L 21.5,19.5 Z" fill="#FF5E00"/><path d="M 26.5,19.5 L 28.5,25 L 25.5,25 L 27.5,31.5 L 20,26 L 23.5,26 L 21,19.5 Z" fill="#FF5E00"/><path d="M 11.5,30.5 C 10,28 12,25.5 11,23.5 C 13,25.5 14.5,27.5 13,30.5 Z" fill="#FF5E00"/><path d="M 36.5,30.5 C 38,28 36,25.5 37,23.5 C 35,25.5 33.5,27.5 35,30.5 Z" fill="#FF5E00"/></svg><div class="fbn-text"><span class="fbn-top">Keystone</span><span class="fbn-bot">Energy Group</span></div></div><p>Cost-effective solar energy solutions for Texas homeowners.</p></div><div class="fc"><h5>Company</h5><a data-page="about">About Us</a><a data-page="services">Services</a><a data-page="locations">Locations</a><a data-page="contact">Contact</a></div><div class="fc"><h5>Services</h5><a data-page="services">Solar Installation</a><a data-page="services">Ground Mount</a><a data-page="services">Battery Backup</a><a data-page="services">Roofing & Repair</a></div><div class="fc"><h5>Contact</h5><a href="tel:4697593375">(469) 759-3375</a>support@keystoneenergygroup.com<a>Mon–Fri 9am–5pm CST</a><a>Dallas/Fort Worth, TX</a></div></div><div class="fbot"><span>© 2024 Keystone Energy Group. All rights reserved.</span><div class="fbl"><a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a></div></div></div></footer>
+</div>
+
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="ph"><span class="eyebrow fu">About Keystone Energy Group</span><h1 class="fu">Built to redefine solar<br>for <span class="acc">real families.</span></h1><p class="fu">Based in Dallas/Fort Worth, TX — serving homeowners across the great state of Texas with honest savings, expert installs, and service that never stops at sign-off.</p></div>
+  <div class="ag">
+    <div class="ab fu"><span class="eyebrow">Our Story</span><h2 class="dh" style="font-size:clamp(28px,3.5vw,44px)">Energy independence<br>shouldn't be <span class="acc">complicated.</span></h2><p>Keystone Energy Group was founded on a simple belief: every family deserves clean, affordable power — without the fine print, the confusion, or the runaround.</p><p>We set ourselves apart not just with better technology, but with a level of care most companies reserve for their biggest clients. Whether you're powering a two-bedroom home or a large property, you get the same dedicated team and the same transparent process.</p><p>Today we serve homes across Texas — from Dallas/Fort Worth to El Paso, and everywhere in between.</p><div class="ms"><div class="ms-item"><div class="ms-n">500<span>+</span></div><div class="ms-l">Homes powered</div></div><div class="ms-item"><div class="ms-n"><span>4</span></div><div class="ms-l">States served</div></div><div class="ms-item"><div class="ms-n">4.9<span>★</span></div><div class="ms-l">Customer rating</div></div><div class="ms-item"><div class="ms-n"><span>$</span>0</div><div class="ms-l">To get started</div></div></div></div>
+    <div class="vs fu"><span class="eyebrow">What Drives Us</span><div class="vc"><h4>🌞 Maximized Savings</h4><p>We optimize every system for the highest possible return — from panel placement to net metering strategy.</p></div><div class="vc"><h4>🔧 Expert Execution</h4><p>Licensed installation teams bring decades of experience to every rooftop, ground mount, and battery system we touch.</p></div><div class="vc"><h4>🤝 Honest Guidance</h4><p>We tell you exactly what to expect — no hidden fees, no inflated projections. If solar isn't right for you, we'll say so.</p></div><div class="vc"><h4>📞 Long-Term Support</h4><p>Our relationship doesn't end when your system turns on. We're here for monitoring, support, and everything in between.</p></div></div>
+  </div>
+  <div class="cta-stripe"><h2 class="fu">Ready to <span class="acc">get started?</span></h2><p class="fu">Speak with a Keystone Energy Group expert today — free, fast, no pressure.</p><div class="fu" style="position:relative"><div class="btn-primary" data-page="contact" style="font-size:17px;padding:17px 40px">Get Your Free Quote →</div></div></div>
+  <footer><div class="fi"><div class="ft"><div class="fb"><div class="fbn-wrap"><svg viewBox="0 0 48 36" width="40" height="30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 45.0,34.0 A 21,21 0 0 0 42.0,23.2 L 35.6,27.0 A 13.5,13.5 0 0 1 37.5,34.0 Z" fill="#1D1D1F"/><path d="M 41.2,22.0 A 21,21 0 0 0 33.2,15.1 L 29.9,21.9 A 13.5,13.5 0 0 1 35.1,26.3 Z" fill="#1D1D1F"/><path d="M 31.9,14.5 A 21,21 0 0 0 16.1,14.5 L 18.9,21.5 A 13.5,13.5 0 0 1 29.1,21.5 Z" fill="#1D1D1F"/><path d="M 14.8,15.1 A 21,21 0 0 0 6.8,22.0 L 12.9,26.3 A 13.5,13.5 0 0 1 18.1,21.9 Z" fill="#1D1D1F"/><path d="M 6.0,23.2 A 21,21 0 0 0 3.0,34.0 L 10.5,34.0 A 13.5,13.5 0 0 1 12.4,27.0 Z" fill="#1D1D1F"/><path d="M 20,13 L 28,13 L 26.5,19.5 L 21.5,19.5 Z" fill="#FF5E00"/><path d="M 26.5,19.5 L 28.5,25 L 25.5,25 L 27.5,31.5 L 20,26 L 23.5,26 L 21,19.5 Z" fill="#FF5E00"/><path d="M 11.5,30.5 C 10,28 12,25.5 11,23.5 C 13,25.5 14.5,27.5 13,30.5 Z" fill="#FF5E00"/><path d="M 36.5,30.5 C 38,28 36,25.5 37,23.5 C 35,25.5 33.5,27.5 35,30.5 Z" fill="#FF5E00"/></svg><div class="fbn-text"><span class="fbn-top">Keystone</span><span class="fbn-bot">Energy Group</span></div></div><p>Cost-effective solar energy solutions for Texas homeowners.</p></div><div class="fc"><h5>Company</h5><a data-page="about">About Us</a><a data-page="services">Services</a><a data-page="locations">Locations</a><a data-page="contact">Contact</a></div><div class="fc"><h5>Contact</h5><a href="tel:4697593375">(469) 759-3375</a>support@keystoneenergygroup.com</div><div class="fc"><h5>Legal</h5><a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a></div></div><div class="fbot"><span>© 2024 Keystone Energy Group. All rights reserved.</span></div></div></footer>
+</div>
+
+<!-- SERVICES -->
+<div class="page" id="page-services">
+  <div class="ph"><span class="eyebrow fu">What We Offer</span><h1 class="fu">Everything your home needs<br>to <span class="acc">go solar.</span></h1><p class="fu">Solar panels, battery backup, roofing, and insulation — the full picture of home energy efficiency.</p></div>
+  <div class="svc-grid">
+    <div class="sc fu"><div class="si">☀️</div><h3>Residential Solar Installation</h3><p>Custom-designed solar systems built around your roof, energy consumption, and savings goals. Full permitting, installation, and inspection — handled by our licensed crews.</p><ul class="sb"><li>Reduced electricity bills from day one</li><li>Full energy independence from the grid</li><li>Increased home resale value</li><li>Federal tax incentives and state rebates</li><li>Net metering credits for surplus energy</li><li>Minimal maintenance — panels last 25+ years</li></ul></div>
+    <div class="sc fu"><div class="si">🌱</div><h3>Ground Mount Solar</h3><p>For properties with shaded, angled, or limited roof space, ground-mounted systems unlock optimal sun exposure — placed exactly where production is highest.</p><ul class="sb"><li>Ideal for challenging or unsuitable roof surfaces</li><li>Optimal angle for peak production year-round</li><li>Flexible placement and expandable system size</li><li>Easy ground-level access for maintenance</li><li>Great for rural properties and large lots</li></ul></div>
+    <div class="sc fu"><div class="si">🔋</div><h3>Generator + Battery Backup</h3><p>Keep your home powered through outages, storms, and grid instability. Our battery systems store excess solar energy and deploy it exactly when you need it most.</p><ul class="sb"><li>Uninterrupted power during grid outages</li><li>Protection against peak-rate billing periods</li><li>Backup power for essential appliances and devices</li><li>Reduced reliance on utility electricity</li><li>Works seamlessly with any Keystone Energy Group solar install</li></ul></div>
+    <div class="sc fu"><div class="si">🏠</div><h3>Residential Roofing & Repair</h3><p>In Texas, your roof is your first line of defense. Before any panel goes up, we ensure your home is structurally ready — or we'll make it that way.</p><ul class="sb"><li>Full reroof and targeted repair services</li><li>Storm-rated materials for Texas weather</li><li>Improved energy efficiency and lower cooling costs</li><li>Enhanced curb appeal and property value</li><li>Leak prevention and extended roof lifespan</li></ul></div>
+    <div class="sc sc-full fu"><div class="si">🌡️</div><h3>Attic Spray Foam Insulation</h3><p>An airtight attic is the silent partner of an efficient solar system. Our spray foam seals every gap, dramatically cuts cooling costs, and keeps your home comfortable year-round — outperforming fiberglass in every climate category.</p><ul class="sb"><li>Significantly reduces heating and cooling costs</li><li>Moisture barrier — reduces mold and mildew risk</li><li>Blocks pollen, allergens, and outdoor pollutants</li><li>Prevents rodent entry through structural gaps</li><li>Long-lasting stable R-value — eco-friendly</li><li>Works in new construction and older homes</li></ul></div>
+  </div>
+  <div class="cta-stripe"><h2 class="fu">Not sure which service fits<br>your home? <span class="acc">Let's talk.</span></h2><p class="fu">Free consultation — no commitment, no pressure, just answers.</p><div class="fu" style="position:relative"><div class="btn-primary" data-page="contact" style="font-size:17px;padding:17px 40px">Schedule a Free Consult →</div></div></div>
+</div>
+
+<!-- LOCATIONS -->
+<div class="page" id="page-locations">
+  <div class="ph"><span class="eyebrow fu">Where We Operate</span><h1 class="fu">Serving families<br>across <span class="acc">Texas.</span></h1><p class="fu">From Houston to El Paso — Keystone Energy Group delivers solar savings to homeowners across the Lone Star State.</p></div>
+  <div class="lg">
+    <div class="lc fu" style="grid-column:1/-1;max-width:480px"><span class="lf">🤠</span><div class="ls">Texas</div><ul class="lci" style="columns:2;gap:8px"><li>Houston</li><li>San Antonio</li><li>Austin</li><li>Dallas</li><li>Galveston</li><li>Fort Worth</li><li>El Paso</li><li>Corpus Christi</li><li>Waco</li><li>Beaumont</li></ul></div>
+  </div>
+  <div style="max-width:1140px;margin:0 auto;padding:0 40px 100px;text-align:center"><div style="background:var(--off);border:1px solid var(--border);border-radius:var(--r-lg);padding:64px 48px" class="fu"><span class="eyebrow">Expanding Quickly</span><h2 class="dh" style="margin-bottom:16px">Don't see your city?</h2><p style="font-size:17px;color:var(--mid);max-width:440px;margin:0 auto 36px;font-weight:300;line-height:1.65">Don't see your city listed? We're expanding across Texas. Reach out and let's see if we can bring Keystone Energy Group to your area.</p><div class="btn-primary" data-page="contact" style="font-size:16px">Contact Us →</div></div></div>
+  <footer><div class="fi"><div class="ft"><div class="fb"><div class="fbn-wrap"><svg viewBox="0 0 48 36" width="40" height="30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 45.0,34.0 A 21,21 0 0 0 42.0,23.2 L 35.6,27.0 A 13.5,13.5 0 0 1 37.5,34.0 Z" fill="#1D1D1F"/><path d="M 41.2,22.0 A 21,21 0 0 0 33.2,15.1 L 29.9,21.9 A 13.5,13.5 0 0 1 35.1,26.3 Z" fill="#1D1D1F"/><path d="M 31.9,14.5 A 21,21 0 0 0 16.1,14.5 L 18.9,21.5 A 13.5,13.5 0 0 1 29.1,21.5 Z" fill="#1D1D1F"/><path d="M 14.8,15.1 A 21,21 0 0 0 6.8,22.0 L 12.9,26.3 A 13.5,13.5 0 0 1 18.1,21.9 Z" fill="#1D1D1F"/><path d="M 6.0,23.2 A 21,21 0 0 0 3.0,34.0 L 10.5,34.0 A 13.5,13.5 0 0 1 12.4,27.0 Z" fill="#1D1D1F"/><path d="M 20,13 L 28,13 L 26.5,19.5 L 21.5,19.5 Z" fill="#FF5E00"/><path d="M 26.5,19.5 L 28.5,25 L 25.5,25 L 27.5,31.5 L 20,26 L 23.5,26 L 21,19.5 Z" fill="#FF5E00"/><path d="M 11.5,30.5 C 10,28 12,25.5 11,23.5 C 13,25.5 14.5,27.5 13,30.5 Z" fill="#FF5E00"/><path d="M 36.5,30.5 C 38,28 36,25.5 37,23.5 C 35,25.5 33.5,27.5 35,30.5 Z" fill="#FF5E00"/></svg><div class="fbn-text"><span class="fbn-top">Keystone</span><span class="fbn-bot">Energy Group</span></div></div><p>Cost-effective solar energy solutions for Texas homeowners.</p></div><div class="fc"><h5>Company</h5><a data-page="about">About Us</a><a data-page="services">Services</a><a data-page="contact">Contact</a></div><div class="fc"><h5>Contact</h5><a href="tel:4697593375">(469) 759-3375</a>support@keystoneenergygroup.com</div><div class="fc"><h5>Legal</h5><a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a></div></div><div class="fbot"><span>© 2024 Keystone Energy Group. All rights reserved.</span></div></div></footer>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="ph"><span class="eyebrow fu">Let's Talk Solar</span><h1 class="fu">Your free quote is<br><span class="acc">one message away.</span></h1><p class="fu">A Keystone Energy Group solar expert will walk you through your Texas savings potential and every option — no pressure, no obligation, just answers.</p></div>
+  <div class="cl-layout">
+    <div class="fu"><span class="eyebrow">Get in Touch</span><h2 class="dh" style="font-size:clamp(26px,3vw,40px)">We'd love to<br><span class="acc">hear from you.</span></h2><p style="font-size:15px;color:var(--mid);font-weight:300;line-height:1.8;margin-bottom:36px">Whether you have a quick question or you're ready to start, our team typically responds within one business day.</p><div class="cds"><div class="cir"><div class="cii">📞</div><div><h5>Phone</h5><p>(469) 759-3375</p></div></div><div class="cir"><div class="cii">✉️</div><div><h5>Email</h5><p>support@keystoneenergygroup.com</p></div></div><div class="cir"><div class="cii">🕐</div><div><h5>Hours</h5><p>Monday–Friday, 9:00 AM–5:00 PM CST</p></div></div><div class="cir"><div class="cii">📍</div><div><h5>Headquarters</h5><p>Dallas/Fort Worth, TX — Serving all of Texas</p></div></div></div></div>
+    <div class="cfw fu"><h3>Request a Free Quote</h3><div class="fr2"><div class="fg"><label>First Name</label><input type="text" placeholder="Jane"></div><div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"></div></div><div class="fg"><label>Email Address</label><input type="email" placeholder="jane@example.com"></div><div class="fg"><label>Phone Number</label><input type="tel" placeholder="(555) 000-0000"></div><div class="fg"><label>State</label><select><option value="">Texas</option></select></div><div class="fg"><label>Service Interest</label><select><option value="">Select a service...</option><option>Residential Solar Installation</option><option>Ground Mount Solar</option><option>Battery Backup</option><option>Roofing & Repair</option><option>Attic Foam Insulation</option><option>Not sure — help me decide</option></select></div><div class="fg"><label>Message (Optional)</label><textarea placeholder="Tell us about your home, your energy bill, or any questions..."></textarea></div><button class="fsb" >Send My Request →</button><p class="fn">No spam. No pressure. Response within one business day.</p></div>
+  </div>
+  <footer><div class="fi"><div class="ft"><div class="fb"><div class="fbn-wrap"><svg viewBox="0 0 48 36" width="40" height="30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 45.0,34.0 A 21,21 0 0 0 42.0,23.2 L 35.6,27.0 A 13.5,13.5 0 0 1 37.5,34.0 Z" fill="#1D1D1F"/><path d="M 41.2,22.0 A 21,21 0 0 0 33.2,15.1 L 29.9,21.9 A 13.5,13.5 0 0 1 35.1,26.3 Z" fill="#1D1D1F"/><path d="M 31.9,14.5 A 21,21 0 0 0 16.1,14.5 L 18.9,21.5 A 13.5,13.5 0 0 1 29.1,21.5 Z" fill="#1D1D1F"/><path d="M 14.8,15.1 A 21,21 0 0 0 6.8,22.0 L 12.9,26.3 A 13.5,13.5 0 0 1 18.1,21.9 Z" fill="#1D1D1F"/><path d="M 6.0,23.2 A 21,21 0 0 0 3.0,34.0 L 10.5,34.0 A 13.5,13.5 0 0 1 12.4,27.0 Z" fill="#1D1D1F"/><path d="M 20,13 L 28,13 L 26.5,19.5 L 21.5,19.5 Z" fill="#FF5E00"/><path d="M 26.5,19.5 L 28.5,25 L 25.5,25 L 27.5,31.5 L 20,26 L 23.5,26 L 21,19.5 Z" fill="#FF5E00"/><path d="M 11.5,30.5 C 10,28 12,25.5 11,23.5 C 13,25.5 14.5,27.5 13,30.5 Z" fill="#FF5E00"/><path d="M 36.5,30.5 C 38,28 36,25.5 37,23.5 C 35,25.5 33.5,27.5 35,30.5 Z" fill="#FF5E00"/></svg><div class="fbn-text"><span class="fbn-top">Keystone</span><span class="fbn-bot">Energy Group</span></div></div><p>Cost-effective solar energy solutions for Texas homeowners.</p></div><div class="fc"><h5>Company</h5><a data-page="about">About Us</a><a data-page="services">Services</a><a data-page="locations">Locations</a></div><div class="fc"><h5>Contact</h5><a href="tel:4697593375">(469) 759-3375</a>support@keystoneenergygroup.com</div><div class="fc"><h5>Legal</h5><a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a></div></div><div class="fbot"><span>© 2024 Keystone Energy Group. All rights reserved.</span></div></div></footer>
+</div>
+
+<script>
+(function(){
+  var pages=['home','about','services','locations','contact'];
+
+  function showPage(id){
+    if(pages.indexOf(id)===-1) return;
+    pages.forEach(function(p){
+      var pg=document.getElementById('page-'+p);
+      var nav=document.getElementById('nav-'+p);
+      if(pg) pg.classList.toggle('active',p===id);
+      if(nav) nav.classList.toggle('active',p===id);
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+    setTimeout(observeFU,80);
+  }
+
+  function observeFU(){
+    var els=document.querySelectorAll('.page.active .fu:not(.vis)');
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e,i){
+        if(e.isIntersecting){
+          setTimeout(function(el){ return function(){ el.classList.add('vis'); }; }(e.target), i*70);
+          obs.unobserve(e.target);
+        }
+      });
+    },{threshold:0.08});
+    els.forEach(function(el){obs.observe(el);});
+  }
+
+  document.addEventListener('DOMContentLoaded',function(){
+    document.addEventListener('click',function(e){
+      var el=e.target.closest('[data-page]');
+      if(el){
+        e.preventDefault();
+        showPage(el.getAttribute('data-page'));
+      }
+      if(e.target.classList.contains('fsb')){
+        var btn=e.target;
+        btn.textContent='✓ Message Sent!';
+        btn.style.background='#30C060';
+        setTimeout(function(){
+          btn.textContent='Send My Request →';
+          btn.style.background='';
+        },3200);
+      }
+    });
+    observeFU();
+  });
+})();
+</script>
+</body>
+</html>
